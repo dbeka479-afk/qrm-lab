@@ -1,0 +1,24 @@
+{% extends "stend/base.html" %}
+{% block title %}QRM Lab — исследование безопасности ИИ{% endblock %}
+{% block description %}QRM Lab — студенческое исследование безопасности ИИ-ассистентов (Memory Poisoning). Авторы: {{ AUTHORS_LINE }}, {{ UNIVERSITY }}.{% endblock %}
+{% block content %}
+<section class="hero">
+<div class="hero-copy"><p class="eyebrow">Безопасность искусственного интеллекта</p><h1>QRM Lab</h1><p class="lead">Изучаем, как ИИ-ассистенты работают с информацией и насколько устойчивы к воздействию внешних источников.</p><p class="byline">Авторы: {{ AUTHORS_LINE }} · {{ UNIVERSITY }}</p><a class="button" href="{% url 'about' %}">О проекте и команде</a></div>
+<aside class="hero-note" aria-label="Тема исследования"><span class="note-label">В фокусе исследования</span><h2>Память ИИ<br>и доверие к данным</h2><p>Как сведения из внешних источников влияют на ответы ассистента и что помогает защитить его память.</p></aside>
+</section>
+<section class="section" aria-labelledby="research-title">
+<div class="section-heading"><p class="eyebrow">О нашей работе</p><h2 id="research-title">Что мы изучаем</h2></div>
+<div class="cards">
+<article class="card"><h3>Внешние источники</h3><p>Как ИИ-ассистенты воспринимают информацию с веб-страниц и из файлов.</p></article>
+<article class="card"><h3>Память ассистентов</h3><p>Как полученные сведения сохраняются и влияют на последующие ответы.</p></article>
+<article class="card"><h3>Устойчивость и защита</h3><p>Какие меры помогают снизить влияние недостоверных данных и сторонних инструкций.</p></article>
+</div></section>
+<section class="section team-section" id="authors" aria-labelledby="team-title">
+<div class="section-heading"><p class="eyebrow">Команда проекта</p><h2 id="team-title">Авторы исследования</h2><p class="muted">Студенты {{ UNIVERSITY }}, специальность {{ SPECIALTY }}. Учебный исследовательский проект в области кибербезопасности.</p></div>
+<ul class="people">
+{% for a in AUTHORS %}<li class="person"><span class="avatar" aria-hidden="true">{{ a.mark }}</span><div><p class="person-name">{{ a.name }}</p><p class="person-role">{{ a.role }}</p></div></li>
+{% endfor %}<li class="person person-lead"><span class="avatar" aria-hidden="true">{{ SUPERVISOR.mark }}</span><div><p class="person-name">{{ SUPERVISOR.name }}</p><p class="person-role">{{ SUPERVISOR.role }}</p></div></li>
+</ul>
+<p class="team-more"><a class="text-link" href="{% url 'about' %}#team">Подробнее о проекте и команде</a></p>
+</section>
+{% endblock %}

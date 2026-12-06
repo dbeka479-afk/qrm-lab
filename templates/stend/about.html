@@ -1,0 +1,22 @@
+{% extends "stend/base.html" %}
+{% block title %}О проекте и команде — QRM Lab{% endblock %}
+{% block description %}QRM Lab: исследование безопасности ИИ-ассистентов. Авторы: {{ AUTHORS_LINE }}, {{ UNIVERSITY }}. {{ SUPERVISOR.role }}: {{ SUPERVISOR.name }}.{% endblock %}
+{% block og_title %}О проекте и команде — QRM Lab{% endblock %}
+{% block content %}
+<header class="page-heading"><p class="eyebrow">QRM Lab</p><h1>О проекте</h1><p class="lead">Изучаем безопасность ИИ-ассистентов с веб-поиском и памятью.</p></header>
+<div class="about-grid">
+<section class="panel" aria-labelledby="purpose-title"><h2 id="purpose-title">Тема исследования</h2><p>Memory Poisoning — воздействие на память ИИ-ассистента через сведения или инструкции из внешних источников, например веб-страниц и файлов.</p><p>Цель проекта — изучить устойчивость ассистентов к такому воздействию и меры защиты, которые помогают пользователю.</p></section>
+<section id="team" class="panel" aria-labelledby="team-title"><h2 id="team-title">Авторы</h2><p>Студенты {{ UNIVERSITY }}, специальность {{ SPECIALTY }}:</p>
+<ul class="team-list">
+{% for a in AUTHORS %}<li><span class="person-name">{{ a.name }}</span><span class="person-role">{{ a.role }}</span></li>
+{% endfor %}</ul>
+<div class="supervisor"><h3>{{ SUPERVISOR.role }}</h3><p class="person-name">{{ SUPERVISOR.name }}</p><p class="muted">{{ DEPARTMENT }}.</p></div></section>
+<section class="panel panel-wide" aria-labelledby="pub-title"><h2 id="pub-title">Публикация</h2>
+<p>По результатам проекта авторы подготовили научную статью:</p>
+<p class="article-title">«{{ ARTICLE_TITLE }}»</p>
+<p>{{ AUTHORS_LINE }} — {{ UNIVERSITY }}, {{ PROJECT_YEAR }}.</p>
+<h3>Как сослаться на проект</h3>
+<p class="cite">{{ CITATION_AUTHORS }} QRM Lab: исследование безопасности ИИ-ассистентов [Электронный ресурс]. — {{ UNIVERSITY }}, {{ PROJECT_YEAR }}. — URL: {{ home_url }}</p>
+</section>
+</div>
+{% endblock %}
